@@ -5,7 +5,6 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
   background: #080808;
   color: #f5f0e5;
   font-family: Arial, sans-serif;
@@ -21,9 +20,8 @@ body {
 }
 
 .logo {
-  font-size: 26px;
+  font-size: 25px;
   font-weight: bold;
-  color: white;
 }
 
 .logo span {
@@ -31,17 +29,15 @@ body {
 }
 
 .version {
-  color: #d9ad52;
+  color: gold;
   font-size: 12px;
-  letter-spacing: 2px;
 }
 
-.update-banner {
+.banner {
   text-align: center;
   padding: 13px;
-  color: #e7c16b;
   background: #211a0c;
-  border-bottom: 1px solid #70551e;
+  color: gold;
 }
 
 .navigation {
@@ -59,9 +55,9 @@ button {
   border-radius: 8px;
   padding: 11px 15px;
   background: #c49a42;
-  color: #080808;
+  color: black;
   font-weight: bold;
-  transition: 0.2s;
+  margin: 4px;
 }
 
 button:hover {
@@ -70,7 +66,7 @@ button:hover {
 
 .nav-btn {
   background: #171717;
-  color: #e7c16b;
+  color: gold;
 }
 
 .nav-btn.active {
@@ -79,55 +75,44 @@ button:hover {
 }
 
 main {
-  width: 100%;
-  max-width: 900px;
+  max-width: 950px;
   margin: auto;
   padding: 16px;
 }
 
 .page {
   display: none;
-  padding: 20px;
+  padding: 18px;
   border: 1px solid #51401e;
   border-radius: 13px;
   background: #121212;
-  box-shadow: 0 5px 25px #000;
 }
 
 .page.active {
   display: block;
 }
 
-h2, h3 {
+h2, h3, label {
   color: #e5bd65;
 }
 
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.online-dot {
-  color: #d9ad52;
-  font-size: 12px;
-}
-
-.date-time {
-  color: #c8ad72;
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.chat-tools {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+.card {
+  background: #171717;
+  border: 1px solid #80632c;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 10px 0;
 }
 
 .chat-box {
-  height: 320px;
+  height: 300px;
   overflow-y: auto;
   padding: 12px;
   margin: 12px 0;
@@ -138,32 +123,30 @@ h2, h3 {
 
 .message {
   padding: 11px;
-  margin: 10px 0;
+  margin: 9px 0;
   border-radius: 9px;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .message.user {
   background: #30240f;
-  border: 1px solid #765b27;
   text-align: right;
 }
 
 .message.bot {
   background: #1b1b1b;
-  border: 1px solid #51401e;
 }
 
 .message small {
   display: block;
   margin-top: 6px;
-  color: #a99a78;
+  color: #aaa;
 }
 
 .chat-input {
   display: flex;
-  gap: 6px;
-  align-items: center;
+  gap: 5px;
 }
 
 .chat-input input {
@@ -188,60 +171,48 @@ textarea {
 }
 
 .code-input {
-  min-height: 150px;
+  min-height: 170px;
   font-family: monospace;
   line-height: 1.5;
+  color: #65ffae;
 }
 
-label {
-  display: block;
-  color: #e5bd65;
-  margin-top: 12px;
-}
-
-.small-text {
-  color: #a99a78;
-  font-size: 12px;
-}
-
-.result {
-  margin-top: 15px;
-  padding: 15px;
+.result, #pythonOutput, #consoleOutput {
+  margin-top: 14px;
+  padding: 14px;
   border: 1px solid #c49a42;
   border-radius: 8px;
   color: #e5bd65;
-  font-size: 20px;
+  background: #050505;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 #preview {
   width: 100%;
-  height: 230px;
+  height: 280px;
   background: white;
   border: 2px solid #c49a42;
   border-radius: 8px;
 }
 
-#consoleOutput {
-  min-height: 55px;
-  padding: 12px;
-  background: #050505;
-  border: 1px solid #51401e;
-  color: #e5bd65;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+#pythonStatus, #micStatus, #dateTime {
+  color: #b9a77f;
+  font-size: 13px;
 }
 
 footer {
-  padding: 20px;
+  padding: 22px;
   text-align: center;
   color: #a99a78;
   font-size: 12px;
   border-top: 1px solid #51401e;
+  margin-top: 20px;
 }
 
-@media (max-width: 500px) {
+@media(max-width: 500px) {
   .topbar {
-    padding: 15px 10px;
+    padding: 14px 10px;
   }
 
   .logo {
@@ -249,10 +220,10 @@ footer {
   }
 
   .page {
-    padding: 13px;
+    padding: 12px;
   }
 
   .chat-input button {
-    padding: 10px;
+    padding: 9px;
   }
 }

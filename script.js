@@ -1,12 +1,12 @@
 
 "use strict";
 
-// STORAGE FUNCTIONS
+// STORAGE
 function readStorage(key, fallback) {
   try {
     const value = localStorage.getItem(key);
     return value ? JSON.parse(value) : fallback;
-  } catch (error) {
+  } catch {
     return fallback;
   }
 }
@@ -14,8 +14,8 @@ function readStorage(key, fallback) {
 function writeStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
-  } catch (error) {
-    alert("Storage उपलब्ध नहीं है।");
+  } catch {
+    alert("Storage उपलब्ध नहीं है!");
   }
 }
 
@@ -25,49 +25,38 @@ const pages = document.querySelectorAll(".page");
 
 navButtons.forEach(button => {
   button.addEventListener("click", () => {
-    pages.forEach(page => page.classList.remove("active"));
-    navButtons.forEach(btn => btn.classList.remove("active"));
+    pages.forEach(p => p.classList.remove("active"));
+    navButtons.forEach(b => b.classList.remove("active"));
 
-    const selectedPage = document.getElementById(
-      button.dataset.page
-    );
+    document.getElementById(button.dataset.page)
+      .classList.add("active");
 
-    selectedPage.classList.add("active");
     button.classList.add("active");
   });
 });
 
 // DATE AND TIME
 function updateClock() {
-  const now = new Date();
-
   document.getElementById("dateTime").textContent =
-    now.toLocaleDateString() + " | " +
-    now.toLocaleTimeString();
+    new Date().toLocaleString();
 }
 
 updateClock();
 setInterval(updateClock, 1000);
 
-// CHAT SYSTEM
-let chatHistory = readStorage("kartik5Chat", []);
+// CHAT
+let chatHistory = readStorage("kartik06Chat", []);
 
-if (!Array.isArray(chatHistory)) {
-  chatHistory = [];
-}
+if (!Array.isArray(chatHistory)) chatHistory = [];
 
 const chatBox = document.getElementById("chatBox");
-
-function saveChat() {
-  writeStorage("kartik5Chat", chatHistory);
-}
 
 function renderChat() {
   chatBox.replaceChildren();
 
   chatHistory.forEach(item => {
-    const message = document.createElement("div");
-    message.className = "message " + item.type;
+    const div = document.createElement("div");
+    div.className = "message " + item.type;
 
     const content = document.createElement("div");
     content.textContent = item.text;
@@ -75,8 +64,8 @@ function renderChat() {
     const time = document.createElement("small");
     time.textContent = item.time;
 
-    message.append(content, time);
-    chatBox.appendChild(message);
+    div.append(content, time);
+    chatBox.appendChild(div);
   });
 
   chatBox.scrollTop = chatBox.scrollHeight;
@@ -84,70 +73,56 @@ function renderChat() {
 
 function addMessage(type, text) {
   chatHistory.push({
-    type: type,
-    text: text,
+    type,
+    text,
     time: new Date().toLocaleTimeString()
   });
 
-  saveChat();
+  writeStorage("kartik06Chat", chatHistory);
   renderChat();
 }
 
-// OFFLINE DEMO REPLIES
 function getReply(message) {
   const text = message.toLowerCase();
 
-  if (
-    text.includes("hello") ||
-    text.includes("hi") ||
-    text.includes("नमस्ते")
-  ) {
-    return "नमस्ते! KARTIK.AI 5.0 में आपका स्वागत है।";
-  }
+  if (/hello|hi|नमस्ते|हेलो/.test(text))
+    return "नमस्ते! KARTIK.AI 0.6 में आपका स्वागत है!";
 
-  if (text.includes("python")) {
-    return "Python एक programming language है। इसमें variables, loops, functions और projects बनाए जाते हैं।";
-  }
+  if (text.includes("python"))
+    return "Python एक programming language है। Python Lab में कोड लिखकर Run कर सकते हो।";
 
-  if (text.includes("html")) {
-    return "HTML वेबसाइट का structure बनाने के काम आती है।";
-  }
+  if (text.includes("html"))
+    return "HTML वेबसाइट का ढाँचा तैयार करती है।";
 
-  if (text.includes("css")) {
-    return "CSS वेबसाइट की design और styling के काम आती है।";
-  }
+  if (text.includes("css"))
+    return "CSS वेबसाइट की डिजाइन और रंग बदलती है।";
 
-  if (text.includes("javascript")) {
-    return "JavaScript वेबसाइट में interactive features जोड़ती है।";
-  }
+  if (text.includes("javascript"))
+    return "JavaScript वेबसाइट में इंटरैक्टिव फीचर्स जोड़ती है।";
 
-  if (text.includes("समय") || text.includes("time")) {
-    return "अभी का समय: " + new Date().toLocaleTimeString();
-  }
+  if (text.includes("समय") || text.includes("time"))
+    return "अभी समय है: " + new Date().toLocaleTimeString();
 
-  if (text.includes("नाम")) {
-    return "मेरा नाम KARTIK.AI 5.0 है!";
-  }
+  if (text.includes("नाम"))
+    return "मेरा नाम KARTIK.AI 0.6 है!";
 
-  return "मैं अभी Offline Demo Mode में हूँ। असली AI जवाबों के लिए सुरक्षित AI server connection जरूरी है।";
+  return "मैं अभी Offline Demo Mode में हूँ। असली AI जवाबों के लिए AI API Backend जोड़ना होगा।";
 }
 
 // VOICE OUTPUT
 function speak(text) {
-  if (!("speechSynthesis" in window)) {
-    return;
-  }
+  if (!window.speechSynthesis) return;
 
-  window.speechSynthesis.cancel();
+  speechSynthesis.cancel();
 
   const speech = new SpeechSynthesisUtterance(text);
   speech.lang = "hi-IN";
   speech.rate = 1;
 
-  window.speechSynthesis.speak(speech);
+  speechSynthesis.speak(speech);
 }
 
-// SEND CHAT MESSAGE
+// SEND MESSAGE
 function sendMessage() {
   const input = document.getElementById("userInput");
   const message = input.value.trim();
@@ -158,7 +133,6 @@ function sendMessage() {
   input.value = "";
 
   const reply = getReply(message);
-
   addMessage("bot", reply);
   speak(reply);
 }
@@ -168,17 +142,15 @@ document.getElementById("sendButton")
 
 document.getElementById("userInput")
   .addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      sendMessage();
-    }
+    if (event.key === "Enter") sendMessage();
   });
 
 // CLEAR CHAT
 document.getElementById("clearChat")
   .addEventListener("click", () => {
-    if (confirm("क्या पूरी Chat History हटानी है?")) {
+    if (confirm("क्या Chat History हटानी है?")) {
       chatHistory = [];
-      saveChat();
+      writeStorage("kartik06Chat", chatHistory);
       renderChat();
     }
   });
@@ -186,12 +158,10 @@ document.getElementById("clearChat")
 // STOP VOICE
 document.getElementById("stopVoice")
   .addEventListener("click", () => {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    if (window.speechSynthesis) speechSynthesis.cancel();
   });
 
-// MICROPHONE INPUT
+// MICROPHONE
 document.getElementById("micButton")
   .addEventListener("click", () => {
     const Recognition =
@@ -201,24 +171,21 @@ document.getElementById("micButton")
     const status = document.getElementById("micStatus");
 
     if (!Recognition) {
-      status.textContent =
-        "इस ब्राउज़र में Voice Input समर्थित नहीं है।";
+      status.textContent = "इस ब्राउज़र में Voice Input उपलब्ध नहीं है।";
       return;
     }
 
     const recognition = new Recognition();
-
     recognition.lang = "hi-IN";
     recognition.interimResults = false;
 
-    status.textContent = "Listening...";
+    status.textContent = "सुन रहा हूँ...";
 
     recognition.onresult = event => {
-      const result = event.results[0][0].transcript;
+      document.getElementById("userInput").value =
+        event.results[0][0].transcript;
 
-      document.getElementById("userInput").value = result;
-
-      status.textContent = "Voice received!";
+      status.textContent = "Voice प्राप्त हुई!";
       sendMessage();
     };
 
@@ -226,25 +193,13 @@ document.getElementById("micButton")
       status.textContent = "Mic Error: " + event.error;
     };
 
-    recognition.onend = () => {
-      if (status.textContent === "Listening...") {
-        status.textContent = "Mic stopped.";
-      }
-    };
-
-    try {
-      recognition.start();
-    } catch (error) {
-      status.textContent = "Mic अभी शुरू नहीं हो पाया।";
-    }
+    recognition.start();
   });
 
-// NOTES SYSTEM
-let notes = readStorage("kartik5Notes", []);
+// NOTES
+let notes = readStorage("kartik06Notes", []);
 
-if (!Array.isArray(notes)) {
-  notes = [];
-}
+if (!Array.isArray(notes)) notes = [];
 
 function renderNotes() {
   const list = document.getElementById("notesList");
@@ -265,7 +220,7 @@ function renderNotes() {
 
     remove.addEventListener("click", () => {
       notes.splice(index, 1);
-      writeStorage("kartik5Notes", notes);
+      writeStorage("kartik06Notes", notes);
       renderNotes();
     });
 
@@ -274,7 +229,6 @@ function renderNotes() {
   });
 }
 
-// SAVE NOTE
 document.getElementById("saveNote")
   .addEventListener("click", () => {
     const input = document.getElementById("noteInput");
@@ -286,11 +240,11 @@ document.getElementById("saveNote")
     }
 
     notes.push({
-      text: text,
+      text,
       date: new Date().toLocaleString()
     });
 
-    writeStorage("kartik5Notes", notes);
+    writeStorage("kartik06Notes", notes);
     input.value = "";
     renderNotes();
   });
@@ -309,22 +263,18 @@ document.getElementById("calculateButton")
 
     const a = Number(first);
     const b = Number(second);
-
     let result;
 
     switch (operation) {
       case "+":
         result = a + b;
         break;
-
       case "-":
         result = a - b;
         break;
-
       case "*":
         result = a * b;
         break;
-
       case "/":
         if (b === 0) {
           alert("Zero से divide नहीं कर सकते!");
@@ -332,7 +282,6 @@ document.getElementById("calculateButton")
         }
         result = a / b;
         break;
-
       case "%":
         if (b === 0) {
           alert("Zero से remainder नहीं निकाल सकते!");
@@ -346,20 +295,8 @@ document.getElementById("calculateButton")
       "Result: " + result;
   });
 
-// CODING PRACTICE LAB
+// WEB CODING LAB
 let consoleMessages = [];
-
-window.addEventListener("message", event => {
-  if (
-    event.data &&
-    event.data.type === "kartik-console"
-  ) {
-    consoleMessages.push(event.data.message);
-
-    document.getElementById("consoleOutput").textContent =
-      consoleMessages.join("\n");
-  }
-});
 
 document.getElementById("runCode")
   .addEventListener("click", () => {
@@ -372,41 +309,88 @@ document.getElementById("runCode")
     document.getElementById("consoleOutput").textContent =
       "Code is running...";
 
-    const output = `
-<!DOCTYPE html>
+    const output = `<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <style>${css}</style>
 </head>
 <body>
-
 ${html}
-
 <script>
-  const originalLog = console.log;
+const oldLog = console.log;
 
-  console.log = function(...args) {
-    parent.postMessage({
-      type: "kartik-console",
-      message: args.map(String).join(" ")
-    }, "*");
+console.log = (...args) => {
+  parent.postMessage({
+    type: "kartik-console",
+    message: args.map(String).join(" ")
+  }, "*");
 
-    originalLog.apply(console, args);
-  };
+  oldLog(...args);
+};
 
-  try {
-    ${js}
-  } catch(error) {
-    console.log("Error: " + error.message);
-  }
+window.onerror = (message) => {
+  console.log("Error: " + message);
+};
+
+try {
+${js}
+} catch(error) {
+  console.log("Error: " + error.message);
+}
 <\/script>
-
 </body>
 </html>`;
 
     document.getElementById("preview").srcdoc = output;
   });
+
+// RECEIVE PREVIEW CONSOLE
+window.addEventListener("message", event => {
+  const frame = document.getElementById("preview");
+
+  if (event.source !== frame.contentWindow) return;
+  if (!event.data || event.data.type !== "kartik-console") return;
+
+  consoleMessages.push(event.data.message);
+
+  document.getElementById("consoleOutput").textContent =
+    consoleMessages.join("\n");
+});
+
+// SAVE AND LOAD PROJECT
+document.getElementById("saveProject")
+  .addEventListener("click", () => {
+    const project = {
+      html: document.getElementById("htmlCode").value,
+      css: document.getElementById("cssCode").value,
+      js: document.getElementById("jsCode").value
+    };
+
+    writeStorage("kartik06Project", project);
+    alert("Project Successfully Saved!");
+  });
+
+const savedProject = readStorage("kartik06Project", null);
+
+if (savedProject) {
+  document.getElementById("htmlCode").value = savedProject.html || "";
+  document.getElementById("cssCode").value = savedProject.css || "";
+  document.getElementById("jsCode").value = savedProject.js || "";
+}
+
+// ACADEMY LESSONS
+function loadLesson(language) {
+  const lessons = {
+    python: "Python: Variables, Input, If Else, Loops, Lists और Functions सीखो।",
+    html: "HTML: Headings, Paragraphs, Images, Links और Forms सीखो।",
+    css: "CSS: Colors, Background, Flexbox और Grid सीखो।",
+    javascript: "JavaScript: Variables, Functions, Events और DOM सीखो।"
+  };
+
+  document.getElementById("lessonOutput").textContent =
+    lessons[language] || "Lesson नहीं मिला।";
+}
 
 // STARTUP
 renderChat();
