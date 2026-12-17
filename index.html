@@ -1,169 +1,81 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KARTIK.AI 0.6 PRO MAX</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
-<script src="script.js" defer></script>
-<script src="python.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KARTIK.AI 0.7 PRO MAX</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="topbar">
+    <h2>⚡ KARTIK.AI</h2>
+    <span>0.7 PRO MAX</span>
+  </header>
 
-<header class="topbar">
-  <div class="logo">KARTIK<span>.AI</span></div>
-  <div class="version">PRO MAX 0.6</div>
-</header>
+  <main class="container">
+    <section class="hero">
+      <h1>Welcome to KARTIK.AI</h1>
+      <p>Your AI Coding & Creative Platform</p>
+    </section>
 
-<div class="banner">⚡ BLACK GOLD EDITION — VERSION 0.6</div>
+    <section class="update-card" id="updateCard">
+      <h3>🚀 NEXT UPDATE</h3>
+      <h2 id="updateDate">Loading...</h2>
+      <p id="updateName">Loading update information...</p>
+      <small id="updateStatus">Checking schedule...</small>
+      <button id="adminButton">Admin Customize</button>
+    </section>
 
-<nav class="navigation">
-  <button class="nav-btn active" data-page="home">Home</button>
-  <button class="nav-btn" data-page="chat">AI Chat</button>
-  <button class="nav-btn" data-page="notes">Notes</button>
-  <button class="nav-btn" data-page="calculator">Calculator</button>
-  <button class="nav-btn" data-page="lab">Web Lab</button>
-  <button class="nav-btn" data-page="python">Python Lab</button>
-  <button class="nav-btn" data-page="academy">Academy</button>
-</nav>
+    <section class="panel" id="adminPanel" hidden>
+      <h3>Admin Update Editor</h3>
+      <input id="adminToken" type="password" placeholder="Admin token">
+      <input id="newDate" type="datetime-local">
+      <input id="newName" placeholder="Update name">
+      <textarea id="newDescription" placeholder="Update description"></textarea>
+      <button id="saveUpdate">Save Update</button>
+      <button id="closeAdmin" class="secondary">Close</button>
+      <p id="adminMessage"></p>
+    </section>
 
-<main>
+    <section class="panel">
+      <h2>🤖 AI Assistant</h2>
+      <textarea id="chatInput" placeholder="Ask KARTIK.AI anything..."></textarea>
+      <button id="sendChat">Send Message</button>
+      <pre id="chatOutput">Your AI response will appear here.</pre>
+    </section>
 
-<section id="home" class="page active">
-  <h2>Welcome to KARTIK.AI</h2>
-  <p>Your Personal Coding & AI Platform</p>
-  <div class="cards">
-    <div class="card">🤖 AI Assistant</div>
-    <div class="card">🐍 Python Lab</div>
-    <div class="card">🌐 Web Development</div>
-    <div class="card">📚 Coding Academy</div>
-    <div class="card">📝 Smart Notes</div>
-    <div class="card">💾 My Projects</div>
-  </div>
-</section>
+    <section class="panel">
+      <h2>🔎 AI Photo Search</h2>
+      <input id="imageQuery" placeholder="Search images...">
+      <button id="searchImages">Search Photos</button>
+      <div id="imageResults" class="image-grid"></div>
+    </section>
 
-<section id="chat" class="page">
-  <h2>🤖 AI Assistant</h2>
-  <p id="dateTime"></p>
-  <div class="chat-tools">
-    <button id="clearChat">Clear History</button>
-    <button id="stopVoice">Stop Voice</button>
-  </div>
-  <div id="chatBox" class="chat-box"></div>
-  <div class="chat-input">
-    <input id="userInput" placeholder="अपना सवाल लिखो...">
-    <button id="micButton">🎤</button>
-    <button id="sendButton">Send</button>
-  </div>
-  <p id="micStatus">Voice support browser पर निर्भर है।</p>
-</section>
+    <section class="panel">
+      <h2>🎬 AI Video Generator</h2>
+      <textarea id="videoPrompt" placeholder="Describe your video..."></textarea>
+      <button id="generateVideo">Request Video</button>
+      <p id="videoStatus">Connect a video-generation provider to enable generation.</p>
+    </section>
 
-<section id="notes" class="page">
-  <h2>📝 Smart Notes</h2>
-  <textarea id="noteInput" placeholder="अपना नोट लिखो..."></textarea>
-  <button id="saveNote">Save Note</button>
-  <div id="notesList"></div>
-</section>
+    <section class="panel">
+      <h2>🖥️ Screen Sharing</h2>
+      <p>Share your screen with your permission.</p>
+      <button id="startShare">Start Screen Share</button>
+      <button id="stopShare" class="secondary">Stop Sharing</button>
+      <video id="screenPreview" autoplay muted playsinline></video>
+    </section>
 
-<section id="calculator" class="page">
-  <h2>🧮 Calculator</h2>
-  <input id="num1" type="number" placeholder="पहला नंबर">
-  <select id="operation">
-    <option value="+">Addition</option>
-    <option value="-">Subtraction</option>
-    <option value="*">Multiplication</option>
-    <option value="/">Division</option>
-    <option value="%">Remainder</option>
-  </select>
-  <input id="num2" type="number" placeholder="दूसरा नंबर">
-  <button id="calculateButton">Calculate</button>
-  <div id="calcResult" class="result">Result: 0</div>
-</section>
+    <section class="panel">
+      <h2>🐍 Python Lab</h2>
+      <textarea id="pythonCode">print("Hello KARTIK.AI!")</textarea>
+      <button id="runPython">Run Python</button>
+      <pre id="pythonOutput"></pre>
+    </section>
+  </main>
 
-<section id="lab" class="page">
-  <h2>🌐 Web Coding Lab</h2>
-
-  <label>HTML Code</label>
-  <textarea id="htmlCode" class="code-input"><h1>Hello Kartik!</h1>
-<p>Welcome to my website.</p></textarea>
-
-  <label>CSS Code</label>
-  <textarea id="cssCode" class="code-input">body {
- background: black;
- color: gold;
- text-align: center;
-}</textarea>
-
-  <label>JavaScript Code</label>
-  <textarea id="jsCode" class="code-input">console.log("KARTIK AI 0.6");</textarea>
-
-  <button id="runCode">▶ Run Website</button>
-  <button id="saveProject">💾 Save Project</button>
-
-  <h3>Live Preview</h3>
-  <iframe id="preview" sandbox="allow-scripts"></iframe>
-
-  <h3>Console Output</h3>
-  <pre id="consoleOutput">Ready...</pre>
-</section>
-
-<section id="python" class="page">
-  <h2>🐍 Python Coding Lab</h2>
-  <p id="pythonStatus">Python तैयार हो रहा है...</p>
-
-  <textarea id="pythonCode" class="code-input">print("Welcome to KARTIK AI!")
-
-name = "Kartik"
-print("Hello", name)
-
-for i in range(1, 6):
-    print(i)</textarea>
-
-  <button id="runPython">▶ Run Python</button>
-  <button id="clearPython">Clear Output</button>
-
-  <h3>Python Output</h3>
-  <pre id="pythonOutput">Output यहाँ आएगा।</pre>
-</section>
-
-<section id="academy" class="page">
-  <h2>📚 Coding Academy</h2>
-
-  <div class="card">
-    <h3>Python Basics</h3>
-    <p>Variables, Input, If Else, Loops, Lists और Functions सीखो।</p>
-    <button onclick="loadLesson('python')">Start Python</button>
-  </div>
-
-  <div class="card">
-    <h3>HTML Course</h3>
-    <p>Website Structure सीखो।</p>
-    <button onclick="loadLesson('html')">Start HTML</button>
-  </div>
-
-  <div class="card">
-    <h3>CSS Course</h3>
-    <p>Website Design सीखो।</p>
-    <button onclick="loadLesson('css')">Start CSS</button>
-  </div>
-
-  <div class="card">
-    <h3>JavaScript Course</h3>
-    <p>Website को Interactive बनाओ।</p>
-    <button onclick="loadLesson('javascript')">Start JavaScript</button>
-  </div>
-
-  <div id="lessonOutput" class="result">अपना Course चुनो।</div>
-</section>
-
-</main>
-
-<footer>
-  KARTIK.AI 0.6 PRO MAX<br>
-  Made for Coding & Learning
-</footer>
-
+  <footer>KARTIK.AI © 2026 | PRO MAX</footer>
+  <script src="script.js"></script>
 </body>
 </html>
