@@ -1,81 +1,88 @@
-
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KARTIK.AI 0.7 PRO MAX</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARTIK.AI 10.0</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
 </head>
 <body>
-  <header class="topbar">
-    <h2>⚡ KARTIK.AI</h2>
-    <span>0.7 PRO MAX</span>
-  </header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">KARTIK<span>.AI</span>
+    <small>10.0 BLACK GOLD</small>
+  </div>
+  <button class="gold-btn" id="newChat">＋ New Chat</button>
+  <nav>
+    <button class="nav active" data-page="chat">✦ AI Chat</button>
+    <button class="nav" data-page="notes">▤ Smart Notes</button>
+    <button class="nav" data-page="calculator">＋ Calculator</button>
+    <button class="nav" data-page="documents">▧ Documents</button>
+    <button class="nav" data-page="coding">⌘ Coding Lab</button>
+    <button class="nav" data-page="settings">⚙ Settings</button>
+  </nav>
+</aside>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Welcome to KARTIK.AI</h1>
-      <p>Your AI Coding & Creative Platform</p>
-    </section>
+<main class="main">
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <b>KARTIK.AI Workspace</b>
+  <span id="status">Connecting…</span>
+</header>
 
-    <section class="update-card" id="updateCard">
-      <h3>🚀 NEXT UPDATE</h3>
-      <h2 id="updateDate">Loading...</h2>
-      <p id="updateName">Loading update information...</p>
-      <small id="updateStatus">Checking schedule...</small>
-      <button id="adminButton">Admin Customize</button>
-    </section>
+<section class="page active" id="chatPage">
+  <div class="hero">
+    <p class="eyebrow">BLACK GOLD EDITION</p>
+    <h1>Your ideas.<br><span>Intelligent answers.</span></h1>
+    <p>Ask, learn, create and build.</p>
+  </div>
+  <div class="messages" id="messages">
+    <div class="bubble assistant">
+      Welcome to KARTIK.AI 10.0!
+    </div>
+  </div>
+  <form class="composer" id="chatForm">
+    <textarea id="prompt" rows="1"
+      placeholder="Message KARTIK.AI…" required></textarea>
+    <button class="send-btn" id="sendBtn">➤</button>
+  </form>
+</section>
 
-    <section class="panel" id="adminPanel" hidden>
-      <h3>Admin Update Editor</h3>
-      <input id="adminToken" type="password" placeholder="Admin token">
-      <input id="newDate" type="datetime-local">
-      <input id="newName" placeholder="Update name">
-      <textarea id="newDescription" placeholder="Update description"></textarea>
-      <button id="saveUpdate">Save Update</button>
-      <button id="closeAdmin" class="secondary">Close</button>
-      <p id="adminMessage"></p>
-    </section>
+<section class="page" id="notesPage">
+  <h1>Smart Notes</h1>
+  <textarea id="noteText" class="field"
+    placeholder="Write a note…"></textarea>
+  <button class="gold-btn" id="saveNote">Save Note</button>
+  <div id="notesList"></div>
+</section>
 
-    <section class="panel">
-      <h2>🤖 AI Assistant</h2>
-      <textarea id="chatInput" placeholder="Ask KARTIK.AI anything..."></textarea>
-      <button id="sendChat">Send Message</button>
-      <pre id="chatOutput">Your AI response will appear here.</pre>
-    </section>
+<section class="page" id="calculatorPage">
+  <h1>Calculator</h1>
+  <input id="calcExpression" class="field"
+    placeholder="Example: (25 + 5) * 2">
+  <button class="gold-btn" id="calculate">Calculate</button>
+  <div id="calcResult"></div>
+</section>
 
-    <section class="panel">
-      <h2>🔎 AI Photo Search</h2>
-      <input id="imageQuery" placeholder="Search images...">
-      <button id="searchImages">Search Photos</button>
-      <div id="imageResults" class="image-grid"></div>
-    </section>
+<section class="page" id="documentsPage">
+  <h1>Documents</h1>
+  <p>Document AI will be added in a future module.</p>
+</section>
 
-    <section class="panel">
-      <h2>🎬 AI Video Generator</h2>
-      <textarea id="videoPrompt" placeholder="Describe your video..."></textarea>
-      <button id="generateVideo">Request Video</button>
-      <p id="videoStatus">Connect a video-generation provider to enable generation.</p>
-    </section>
+<section class="page" id="codingPage">
+  <h1>Coding Lab</h1>
+  <p>Code editor and safe execution are future modules.</p>
+</section>
 
-    <section class="panel">
-      <h2>🖥️ Screen Sharing</h2>
-      <p>Share your screen with your permission.</p>
-      <button id="startShare">Start Screen Share</button>
-      <button id="stopShare" class="secondary">Stop Sharing</button>
-      <video id="screenPreview" autoplay muted playsinline></video>
-    </section>
+<section class="page" id="settingsPage">
+  <h1>Settings</h1>
+  <p>Configure your backend URL in config.js.</p>
+</section>
+</main>
+</div>
 
-    <section class="panel">
-      <h2>🐍 Python Lab</h2>
-      <textarea id="pythonCode">print("Hello KARTIK.AI!")</textarea>
-      <button id="runPython">Run Python</button>
-      <pre id="pythonOutput"></pre>
-    </section>
-  </main>
-
-  <footer>KARTIK.AI © 2026 | PRO MAX</footer>
-  <script src="script.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
