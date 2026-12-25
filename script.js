@@ -2,7 +2,7 @@
 "use strict";
 
 // Change this to your deployed Python backend URL.
-const API = "http://127.0.0.1:8000";
+const API = "https://kartik-ai-backend-3.onrender.com";
 
 const $ = id => document.getElementById(id);
 
