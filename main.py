@@ -9,8 +9,9 @@ from datetime import datetime, timezone
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "admin328")
-AI_API_KEY = os.environ.get("AI_API_KEY", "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")
+AI_API_KEY = os.environ.get("AI_API_KEY")
 AI_API_URL = os.environ.get("AI_API_URL", "https://api.openai.com/v1")
+("AI_PROVIDER",OpenAI") 
 AI_MODEL = os.environ.get("AI_MODEL", "gpt-4o")
 PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY", "")
 
