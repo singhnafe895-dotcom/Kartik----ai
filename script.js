@@ -40,7 +40,7 @@ async function loadUpdate() {
       "Backend connection required.";
   }
 }
-awati request("/api/health") ;
+await request("/api/health") ;
 
 // Admin editor: double-click the update card
 $("updateCard").addEventListener("dblclick", () => {
