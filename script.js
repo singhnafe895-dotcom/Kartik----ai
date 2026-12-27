@@ -39,9 +39,7 @@ async function loadUpdate() {
     $("updateStatus").textContent =
       "Backend connection required.";
   }
-}
-
-loadUpdate();
+}lawati request("/api/api/health") ;
 
 // Admin editor: double-click the update card
 $("updateCard").addEventListener("dblclick", () => {
